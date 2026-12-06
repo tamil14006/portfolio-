@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="R TamilArasan - M.Sc Computer Science Portfolio">
+<title>R TamilArasan | Portfolio</title>
+
+<style>
+:root {
+  --black:#000;
+  --dark:#0b0b0b;
+  --card:#111;
+  --gold:#D4AF37;
+  --lightgold:#F5D77A;
+  --white:#fff;
+  --gray:#bdbdbd;
+  --border:#4d3d17;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--black);
+  color:var(--white);
+  line-height:1.7;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:88%;
+  max-width:1150px;
+  margin:auto;
+}
+
+/* NAVBAR */
+header {
+  background:#050505;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.navbar {
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.logo {
+  font-size:27px;
+  font-weight:bold;
+  color:var(--gold);
+}
+
+nav {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:var(--gray);
+  font-size:14px;
+}
+
+nav a:hover {
+  color:var(--gold);
+}
+
+/* HERO */
+.hero {
+  min-height:85vh;
+  display:flex;
+  align-items:center;
+  padding:80px 0;
+  background:
+  radial-gradient(circle at 80% 30%,#382b1025,transparent 40%),
+  linear-gradient(135deg,#000,#100d06,#000);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.5fr .8fr;
+  align-items:center;
+  gap:40px;
+}
+
+.tag {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.2;
+  margin:20px 0;
+}
+
+.hero h1 span {
+  color:var(--gold);
+}
+
+.hero h2 {
+  color:var(--lightgold);
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+.hero p {
+  color:var(--gray);
+  max-width:650px;
+}
+
+/* BUTTONS */
+.buttons {
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 24px;
+  background:var(--gold);
+  color:#000;
+  border:1px solid var(--gold);
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover {
+  background:var(--lightgold);
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--gold);
+}
+
+.btn-outline:hover {
+  background:var(--gold);
+  color:#000;
+}
+
+/* PROFILE */
+.profile-card {
+  background:linear-gradient(145deg,#17130a,#080808);
+  border:1px solid var(--gold);
+  padding:35px 25px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 25px #d4af3710;
+}
+
+.avatar {
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  border:3px solid var(--gold);
+  overflow:hidden;
+  margin:0 auto 20px;
+  background:#17120a;
+}
+
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.profile-card h2 {
+  color:var(--gold);
+  font-size:24px;
+}
+
+.profile-card p {
+  color:var(--gray);
+  font-size:14px;
+}
+
+.profile-info {
+  border-top:1px solid var(--border);
+  text-align:left;
+  margin-top:20px;
+  padding-top:15px;
+}
+
+.profile-info p {
+  margin:9px 0;
+}
+
+/* COMMON SECTIONS */
+section {
+  padding:75px 0;
+}
+
+.section-heading {
+  margin-bottom:30px;
+}
+
+.section-heading small {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.section-heading h2 {
+  color:var(--gold);
+  font-size:34px;
+  margin-top:8px;
+}
+
+.section-heading p {
+  color:var(--gray);
+}
+
+.panel {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:28px;
+}
+
+.panel p {
+  color:var(--gray);
+}
+
+.about-text {
+  font-size:16px;
+  line-height:2;
+}
+
+/* EDUCATION */
+.education {
+  border-left:3px solid var(--gold);
+  padding:5px 0 28px 25px;
+  position:relative;
+}
+
+.education:last-child {
+  padding-bottom:5px;
+}
+
+.education::before {
+  content:"";
+  width:12px;
+  height:12px;
+  background:var(--gold);
+  border-radius:50%;
+  position:absolute;
+  left:-8px;
+  top:9px;
+}
+
+.education h3 {
+  color:var(--gold);
+  font-size:21px;
+}
+
+.education p {
+  color:var(--gray);
+}
+
+/* SKILLS AND STRENGTHS */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.skill-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  transition:.3s;
+}
+
+.skill-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 5px 22px #d4af3720;
+}
+
+.skill-card h3 {
+  color:var(--gold);
+  margin-bottom:8px;
+}
+
+.skill-card p {
+  color:var(--gray);
+  font-size:14px;
+}
+
+/* PROJECT */
+.project-card {
+  background:linear-gradient(145deg,#17130a,#0b0b0b);
+  border:1px solid var(--gold);
+  border-radius:15px;
+  padding:30px;
+}
+
+.project-card h3 {
+  color:var(--gold);
+  font-size:24px;
+  margin:12px 0;
+}
+
+.project-card p {
+  color:var(--gray);
+}
+
+.project-tags {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+.pill {
+  background:#241c0b;
+  border:1px solid var(--border);
+  color:var(--lightgold);
+  border-radius:30px;
+  padding:6px 14px;
+  font-size:12px;
+}
+
+.project-details {
+  display:none;
+  margin-top:25px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+}
+
+.project-details.show {
+  display:block;
+}
+
+.project-details h4 {
+  color:var(--gold);
+  margin:15px 0 8px;
+}
+
+.project-details ul {
+  padding-left:22px;
+  color:var(--gray);
+}
+
+.project-details li {
+  margin:6px 0;
+}
+
+/* CONTACT */
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.contact-item {
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.contact-item h3 {
+  color:var(--gold);
+  font-size:16px;
+}
+
+.contact-item p,
+.contact-item a {
+  color:var(--gray);
+  overflow-wrap:anywhere;
+}
+
+.contact-item a:hover {
+  color:var(--gold);
+}
+
+input,textarea {
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  background:#080808;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font:inherit;
+}
+
+input:focus,textarea:focus {
+  outline:1px solid var(--gold);
+}
+
+textarea {
+  min-height:120px;
+  resize:vertical;
+}
+
+/* FOOTER */
+footer {
+  background:#050505;
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:30px 15px;
+}
+
+footer p {
+  color:var(--gray);
+  font-size:14px;
+}
+
+footer span {
+  color:var(--gold);
+  font-weight:bold;
+}
+
+/* MOBILE */
+@media(max-width:750px) {
+  .hero-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    padding:55px 0;
+  }
+
+  .profile-card {
+    max-width:450px;
+    width:100%;
+    margin:auto;
+  }
+
+  .contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  nav {
+    gap:12px;
+    padding-bottom:12px;
+  }
+
+  nav a {
+    font-size:12px;
+  }
+
+  section {
+    padding:50px 0;
+  }
+
+  .section-heading h2 {
+    font-size:28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+  <div class="logo">RT.</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#project">Project</a>
+    <a href="#strengths">Strengths</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div>
+  <div class="tag">Welcome To My Portfolio</div>
+
+  <h1>R <span>TAMILARASAN</span></h1>
+
+  <h2>M.Sc Computer Science Student</h2>
+
+  <p>
+    Passionate Computer Science student interested in
+    programming, web development and emerging technologies.
+    I enjoy learning new skills, solving problems and
+    creating useful applications.
+  </p>
+
+  <div class="buttons">
+    <a href="#contact" class="btn">Contact Me</a>
+
+    <a href="https://github.com/tamil14006"
+       target="_blank" rel="noopener"
+       class="btn btn-outline">
+       GitHub Profile
+    </a>
+  </div>
+</div>
+
+<div class="profile-card">
+  <div class="avatar">
+    <img src="profile.png" alt="R TamilArasan Profile Photo">
+  </div>
+
+  <h2>R TAMILARASAN</h2>
+  <p>Computer Science Student</p>
+
+  <div class="profile-info">
+    <p><b>Degree:</b> M.Sc Computer Science</p>
+    <p><b>Year:</b> Second Year</p>
+    <p><b>College:</b> Government Arts Autonomous College</p>
+    <p><b>Location:</b> Kumbakonam, Tamil Nadu</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+  <div class="section-heading">
+    <small>INTRODUCTION</small>
+    <h2>About Me</h2>
+    <p>Know more about me</p>
+  </div>
+
+  <div class="panel">
+    <p class="about-text">
+      Hello! I am R TamilArasan, currently pursuing
+      my second year M.Sc Computer Science at
+      Government Arts Autonomous College, Kumbakonam.
+
+      I completed my B.Sc Computer Science at
+      Dr. Puratchi Thalaivar M.G.R. Government Arts
+      College, Kudavasal.
+
+      I am interested in programming, web development,
+      software technologies and continuous learning.
+
+      I am looking forward to improving my technical
+      knowledge and gaining practical experience
+      in the IT industry.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container">
+
+  <div class="section-heading">
+    <small>MY QUALIFICATIONS</small>
+    <h2>Education</h2>
+    <p>My academic journey</p>
+  </div>
+
+  <div class="panel">
+    <div class="education">
+      <h3>M.Sc Computer Science</h3>
+      <p>Government Arts Autonomous College, Kumbakonam</p>
+      <p>Second Year - Currently Studying</p>
+    </div>
+
+    <div class="education">
+      <h3>B.Sc Computer Science</h3>
+      <p>
+        Dr. Puratchi Thalaivar M.G.R.
+        Government Arts College, Kudavasal
+      </p>
+      <p>Undergraduate Degree - Completed</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+
+  <div class="section-heading">
+    <small>MY KNOWLEDGE</small>
+    <h2>Technical Skills</h2>
+    <p>Technologies I have learned</p>
+  </div>
+
+  <div class="grid">
+    <div class="skill-card">
+      <h3>HTML</h3>
+      <p>Web page structure and HTML fundamentals.</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>CSS</h3>
+      <p>Website styling, layouts and responsive design.</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Java</h3>
+      <p>Object-oriented programming fundamentals.</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+<div class="container">
+
+  <div class="section-heading">
+    <small>MY WORK</small>
+    <h2>Academic Project</h2>
+    <p>My project experience</p>
+  </div>
+
+  <div class="project-card">
+    <div class="tag">IoT Based Project</div>
+
+    <h3>Secure Smart Attendance Monitoring System</h3>
+
+    <p>
+      An IoT-based smart attendance monitoring system
+      that uses RFID and fingerprint verification to
+      identify students securely. Attendance records
+      are stored in Firebase Cloud, and the system
+      supports SMS notifications.
+    </p>
+
+    <div class="project-tags">
+      <span class="pill">ESP8266</span>
+      <span class="pill">RFID RC522</span>
+      <span class="pill">Fingerprint Sensor</span>
+      <span class="pill">Firebase</span>
+      <span class="pill">SIM800L</span>
+    </div>
+
+    <button class="btn" id="projectButton"
+            type="button" onclick="toggleProject()">
+      View Project Details +
+    </button>
+
+    <div class="project-details" id="projectDetails">
+
+      <h4>Project Overview</h4>
+      <p>
+        This project uses RFID and fingerprint verification
+        for student attendance monitoring. Verified
+        attendance details are stored in Firebase.
+      </p>
+
+      <h4>Hardware Components</h4>
+      <ul>
+        <li>ESP8266 Wi-Fi Controller</li>
+        <li>RFID RC522 Reader</li>
+        <li>Fingerprint Sensor</li>
+        <li>SIM800L GSM Module</li>
+        <li>RFID Cards</li>
+      </ul>
+
+      <h4>Software Technologies</h4>
+      <ul>
+        <li>Firebase Cloud Database</li>
+        <li>Embedded Programming</li>
+        <li>IoT Connectivity</li>
+      </ul>
+
+      <h4>Key Features</h4>
+      <ul>
+        <li>RFID-based Student Identification</li>
+        <li>Fingerprint Verification</li>
+        <li>Cloud Attendance Storage</li>
+        <li>Previous Attendance Records</li>
+        <li>SMS Notification Support</li>
+      </ul>
+
+      <h4>Project Objective</h4>
+      <p>
+        To improve attendance monitoring through secure
+        student verification and cloud-based record management.
+      </p>
+
+      <p style="margin-top:20px;">
+        <a class="btn btn-outline"
+           href="https://github.com/tamil14006/secure-smart-attendance-system"
+           target="_blank" rel="noopener">
+           View GitHub Project
+        </a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+<div class="container">
+
+  <div class="section-heading">
+    <small>PERSONAL QUALITIES</small>
+    <h2>Core Strengths</h2>
+    <p>My personal and professional strengths</p>
+  </div>
+
+  <div class="grid">
+    <div class="skill-card">
+      <h3>Quick Learning</h3>
+      <p>Interest in learning new skills and technologies.</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Problem Solving</h3>
+      <p>Using logical thinking to approach challenges.</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Teamwork</h3>
+      <p>Working collaboratively and sharing ideas.</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Communication</h3>
+      <p>Clear and respectful communication.</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Adaptability</h3>
+      <p>Willingness to learn and adapt to new environments.</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Logical Thinking</h3>
+      <p>Approaching problems with structured thinking.</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+  <div class="section-heading">
+    <small>GET IN TOUCH</small>
+    <h2>Contact Me</h2>
+    <p>Let's connect and communicate</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="panel">
+      <h3 style="color:#D4AF37">Contact Information</h3>
+
+      <div class="contact-item">
+        <h3>Email Address</h3>
+        <a href="mailto:tamil14006@gmail.com">
+          tamil14006@gmail.com
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <h3>GitHub Profile</h3>
+        <a href="https://github.com/tamil14006"
+           target="_blank" rel="noopener">
+          github.com/tamil14006
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <h3>Education</h3>
+        <p>M.Sc Computer Science - Second Year</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="color:#D4AF37">Send Me a Message</h3>
+
+      <form id="contactForm">
+        <input type="text" id="senderName"
+               placeholder="Your Name" required>
+
+        <input type="email" id="senderEmail"
+               placeholder="Your Email" required>
+
+        <textarea id="senderMessage"
+                  placeholder="Your Message"
+                  required></textarea>
+
+        <button type="submit" class="btn">
+          Send Message
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <p>Designed & Developed by <span>R TAMILARASAN</span></p>
+  <p>M.Sc Computer Science | Tamil Nadu, India</p>
+  <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleProject() {
+  const details = document.getElementById("projectDetails");
+  const button = document.getElementById("projectButton");
+
+  details.classList.toggle("show");
+
+  button.textContent = details.classList.contains("show")
+    ? "Hide Project Details −"
+    : "View Project Details +";
+}
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("senderName").value;
+  const email = document.getElementById("senderEmail").value;
+  const message = document.getElementById("senderMessage").value;
+
+  const subject = encodeURIComponent("Portfolio Contact - " + name);
+
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nMessage: " + message
+  );
+
+  window.location.href =
+    "mailto:tamil14006@gmail.com?subject=" +
+    subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
